@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Lawn Mowing Service</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/static/img/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="/static/img/favicon.png">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/material_blue.css">
+    
+    <link rel="stylesheet" href="/static/css/public_booking.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="/">Autopal<span>BookingDemo</span></a>
+            <div class="d-flex">
+                <!-- <a href="tel:29856705" class="btn btn-outline-primary me-2">
+                    <i class="fas fa-phone me-2"></i><span data-i18n="call_us">Call Us</span>
+                </a> -->
+                <div class="language-switcher">
+                    <button class="lang-switch" data-lang="en">en</button>
+                    <button class="lang-switch" data-lang="ru">ru</button>
+                    <button class="lang-switch" data-lang="lv">lv</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="booking-hero">
+        <div class="booking-container">
+            <h1 data-i18n="hero_title">Book Your Service</h1>
+            <p data-i18n="hero_subtitle">Transform your business with our professional services. Book in just 2 easy steps!</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="booking-container">
+        <div class="booking-steps">
+            <div class="step-indicator">
+                <div class="step active">
+                    <div class="step-number">1</div>
+                    <div class="step-label" data-i18n="step1_label">Pick Date & Time</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-label" data-i18n="step2_label">Your Details</div>
+                </div>
+            </div>
+
+            <!-- Step 1: Date & Time Selection -->
+            <div class="form-section active" id="step1">
+                <div class="calendar-wrapper">
+                    <div class="calendar-header">
+                        <h3 data-i18n="select_date_time">Select Date & Time</h3>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group">
+                                <input type="text" class="form-control" id="bookingDate" placeholder="Select date" readonly style="display: none;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="booking-legend">
+                        <div class="legend-item">
+                            <div class="legend-color legend-available"></div>
+                            <span data-i18n="fully_available">Fully Available</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color legend-partially"></div>
+                            <span data-i18n="partially_booked">Partially Booked</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color legend-fully"></div>
+                            <span data-i18n="fully_booked">Fully Booked</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color legend-selected"></div>
+                            <span data-i18n="selected">Selected</span>
+                        </div>
+                    </div>
+                    <div class="time-slots" id="timeSlots" style="display: none;">
+                        <!-- Time slots will be dynamically generated -->
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <div></div>
+                    <button class="btn btn-primary" onclick="nextStep()" id="continueBtn" disabled>
+                        <span data-i18n="continue">Continue</span> <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Contact Information -->
+            <div class="form-section" id="step2">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="full_name">Full Name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="email_address">Email Address</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="phone_number">Phone Number</label>
+                            <input type="tel" class="form-control" required>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" data-i18n="address">Address</label>
+                    <textarea class="form-control" id="addressInput" rows="3" required></textarea>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-outline" onclick="previousStep()">
+                        <i class="fas fa-arrow-left me-2"></i><span data-i18n="back">Back</span>
+                    </button>
+                    <button class="btn btn-primary" onclick="submitBooking()">
+                        <span data-i18n="complete_booking">Complete Booking</span> <i class="fas fa-check ms-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p>&copy; 2025 AutopalBookingDemo. <span data-i18n="copyright">All rights reserved.</span></p>
+                </div>
+                <div class="col-md-6">
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JQuery JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Flatpickr JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <!-- Demo Storage System -->
+    <script src="static/js/demo_storage.js"></script>
+    <!-- Main JavaScript -->
+    <script src="static/js/main.js"></script>
+    <!-- Public Booking JavaScript -->
+    <script src="static/js/public_booking.js"></script>
+</body>
+</html> 

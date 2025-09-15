@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AutopalBookingDemo{% endblock %}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/static/img/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="/static/img/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="app-container">
+        
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Mobile Overlay -->
+        <div class="mobile-overlay" id="mobile-overlay"></div>
+
+        <!-- Modern Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <!-- Brand -->
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="brand-text">AutopalBookingDemo</div>
+                </div>
+                
+                <!-- User Profile -->
+                <div class="user-profile">
+                    <img src="{{ current_user.profile_photo if current_user.profile_photo else '/static/img/default-avatar.svg' }}" 
+                         alt="{{ current_user.username }}" 
+                         class="profile-image-circle">
+                    <div class="user-info">
+                        <h3>{{ current_user.username }}</h3>
+                        <p>{{ current_user.email }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+                <li>
+                    <a href="/dashboard" {% if request.path == '/' or request.path == '/dashboard' %}class="active"{% endif %}>
+                        <i class="nav-icon fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                
+                {% if current_user.role == 'admin' %}
+                <li>
+                    <a href="/clients" {% if request.path == '/clients' %}class="active"{% endif %}>
+                        <i class="nav-icon fas fa-users"></i>
+                        <span>Clients</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/employees" {% if request.path == '/employees' %}class="active"{% endif %}>
+                        <i class="nav-icon fas fa-user-tie"></i>
+                        <span>Employees</span>
+                    </a>
+                </li>
+                {% endif %}
+                
+                <li>
+                    <a href="/bookings" {% if request.path == '/bookings' %}class="active"{% endif %}>
+                        <i class="nav-icon fas fa-calendar-alt"></i>
+                        <span>Bookings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/profile" {% if request.path == '/profile' %}class="active"{% endif %}>
+                        <i class="nav-icon fas fa-user-circle"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="logout-button">
+                        <i class="nav-icon fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="content-wrapper">
+                <div id="message-container"></div>
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+
+    <!-- JQuery JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <!-- Demo Storage System -->
+    <script src="/static/js/demo_storage.js"></script>
+    <script src="/static/js/main.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html> 

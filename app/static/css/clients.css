@@ -1,0 +1,649 @@
+/* Clients page modern styling */
+
+/* Table Header Enhancements */
+.table-title h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--gray-900);
+}
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+/* Search Box */
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-box i {
+    position: absolute;
+    left: var(--space-3);
+    color: var(--gray-400);
+    font-size: 0.875rem;
+}
+
+.search-box input {
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--space-10);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    width: 250px;
+    background: white;
+    transition: all 0.2s ease;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+}
+
+.search-box input::placeholder {
+    color: var(--gray-400);
+}
+
+/* Filter Dropdown */
+.filter-dropdown {
+    position: relative;
+}
+
+.dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    min-width: 150px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.2s ease;
+}
+
+.dropdown-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    padding: var(--space-3) var(--space-4);
+    font-size: 0.875rem;
+    color: var(--gray-700);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background: var(--gray-50);
+}
+
+.dropdown-item.active {
+    background: var(--primary-50);
+    color: var(--primary-600);
+}
+
+/* Enhanced Table Styling */
+.th-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+}
+
+.sort-icon {
+    color: var(--gray-400);
+    font-size: 0.75rem;
+    opacity: 0;
+    transition: all 0.2s ease;
+}
+
+.th-content:hover .sort-icon {
+    opacity: 1;
+}
+
+.th-content.sorted .sort-icon {
+    opacity: 1;
+    color: var(--primary-500);
+}
+
+.actions-column {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Client Row Styling */
+.client-row {
+    transition: all 0.2s ease;
+}
+
+.client-row:hover {
+    background: var(--gray-50);
+}
+
+/* Client Info */
+.client-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.client-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.client-name {
+    font-weight: 600;
+    color: var(--gray-900);
+    font-size: 0.875rem;
+}
+
+.client-username {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.75rem;
+    color: var(--gray-600);
+}
+
+.contact-item i {
+    width: 12px;
+    color: var(--gray-400);
+}
+
+
+
+
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: var(--gray-100);
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.75rem;
+}
+
+.action-btn:hover {
+    background: var(--gray-200);
+    color: var(--gray-700);
+    transform: translateY(-1px);
+}
+
+.action-btn.edit:hover {
+    background: var(--info-100);
+    color: var(--info-600);
+}
+
+.action-btn.delete:hover {
+    background: var(--error-100);
+    color: var(--error-600);
+}
+
+/* Table Footer */
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-4) var(--space-6);
+    border-top: 1px solid var(--gray-200);
+    background: var(--gray-50);
+}
+
+.table-info {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.page-numbers {
+    display: flex;
+    gap: var(--space-1);
+}
+
+.page-number {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    background: white;
+    color: var(--gray-600);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.page-number:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-400);
+}
+
+.page-number.active {
+    background: var(--primary-500);
+    border-color: var(--primary-500);
+    color: white;
+}
+
+/* Form Rows */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.form-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: var(--space-2);
+}
+
+/* Enhanced Modal Styling */
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    max-width: 600px;
+    width: 90%;
+}
+
+/* Invite Modal Specific Styles */
+.invite-step {
+    display: none;
+    text-align: center;
+    padding: var(--space-6);
+}
+
+.invite-step.active {
+    display: block;
+}
+
+.invite-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--primary-100);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-6);
+}
+
+.invite-icon i {
+    font-size: 2rem;
+    color: var(--primary-500);
+}
+
+.invite-step h4 {
+    margin: 0 0 var(--space-4) 0;
+    color: var(--gray-900);
+    font-size: 1.25rem;
+}
+
+.invite-step p {
+    margin: 0 0 var(--space-6) 0;
+    color: var(--gray-600);
+}
+
+.invite-success {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--success-100);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-6);
+}
+
+.success-icon i {
+    font-size: 2rem;
+    color: var(--success-500);
+}
+
+.invite-link-container {
+    margin: var(--space-6) 0;
+}
+
+.invite-link-box {
+    display: flex;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.invite-link-input {
+    flex: 1;
+    padding: var(--space-3) var(--space-4);
+    border: none;
+    background: transparent;
+    font-size: 0.875rem;
+    color: var(--gray-700);
+    font-family: var(--font-family-mono);
+}
+
+.invite-link-input:focus {
+    outline: none;
+}
+
+.invite-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+}
+
+/* Loading States */
+.table-loading {
+    position: relative;
+}
+
+.table-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--gray-200);
+    border-top: 3px solid var(--primary-500);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: var(--space-12);
+    color: var(--gray-500);
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: var(--space-4);
+    color: var(--gray-400);
+}
+
+.empty-state h3 {
+    margin: 0 0 var(--space-2) 0;
+    color: var(--gray-700);
+}
+
+.empty-state p {
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .table-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-3);
+    }
+    
+    .search-box input {
+        width: 100%;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: var(--space-4);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+    }
+    
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .table-footer {
+        flex-direction: column;
+        gap: var(--space-4);
+        text-align: center;
+    }
+    
+    .action-buttons {
+        justify-content: flex-end;
+        gap: var(--space-2);
+    }
+    
+    /* Responsive table - hide less important columns */
+    .mobile-hidden {
+        display: none !important;
+    }
+    
+    .client-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+    }
+    
+    .client-details {
+        width: 100%;
+    }
+    
+    .client-name {
+        font-size: 0.9rem;
+        margin-bottom: var(--space-1);
+    }
+    
+    .client-username {
+        font-size: 0.8rem;
+    }
+    
+    .contact-info {
+        gap: var(--space-1);
+    }
+    
+    .contact-item {
+        font-size: 0.8rem;
+    }
+    
+    /* Make action buttons stack on very small screens */
+    .action-btn {
+        min-width: 32px;
+        height: 32px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+    }
+    
+    .page-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+    
+    .page-actions .btn {
+        flex: 1;
+        min-width: 120px;
+        justify-content: center;
+    }
+    
+    /* Simplify table for small screens */
+    table {
+        font-size: 0.8rem;
+    }
+    
+    th, td {
+        padding: var(--space-2);
+    }
+    
+    .client-name {
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+    
+    .client-username {
+        font-size: 0.75rem;
+    }
+    
+    .contact-item {
+        font-size: 0.75rem;
+    }
+    
+    /* Stack modal footer buttons */
+    .modal-footer {
+        flex-direction: column-reverse;
+        gap: var(--space-3);
+    }
+    
+    .modal-footer .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-actions {
+        flex-direction: column;
+    }
+    
+    .page-actions .btn {
+        width: 100%;
+        flex: none;
+    }
+    
+    .table-container {
+        margin: 0 calc(-1 * var(--space-3));
+    }
+    
+    .table-header {
+        padding: var(--space-3);
+    }
+    
+    .table-footer {
+        padding: var(--space-3);
+    }
+    
+    /* Ultra-minimal table for tiny screens */
+    table {
+        font-size: 0.75rem;
+    }
+    
+    .client-info {
+        min-width: 140px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: var(--space-1);
+    }
+    
+    .action-btn {
+        width: 100%;
+        min-width: auto;
+        height: 28px;
+        font-size: 0.7rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .page-actions,
+    .table-actions,
+    .table-footer,
+    .action-buttons {
+        display: none !important;
+    }
+    
+    .table-container {
+        box-shadow: none;
+        border: 1px solid var(--gray-300);
+    }
+} 

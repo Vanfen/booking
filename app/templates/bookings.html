@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+
+{% block title %}Bookings - AutopalBookingDemo{% endblock %}
+
+{% block extra_css %}
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
+<link href="/static/css/bookings.css" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="page-title">
+        <div>
+            <h1>Booking Management</h1>
+            <p class="text-gray-600 mb-0">Manage your service bookings with our interactive calendar system.</p>
+        </div>
+        <div class="page-actions">
+            <button class="btn btn-primary" id="new-booking-btn">
+                <i class="fas fa-plus"></i>
+                New Booking
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Calendar Controls -->
+<div class="calendar-controls">
+    <div class="calendar-navigation">
+        <button class="btn btn-ghost btn-sm" id="calendar-prev">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <h3 id="calendar-title">Loading...</h3>
+        <button class="btn btn-ghost btn-sm" id="calendar-next">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+    <div class="calendar-filters">
+        <div class="filter-group">
+            <label class="filter-label">View:</label>
+            <div class="btn-group">
+                <button class="btn btn-ghost btn-sm active" data-view="dayGridMonth">Month</button>
+                <button class="btn btn-ghost btn-sm" data-view="timeGridWeek">Week</button>
+                <button class="btn btn-ghost btn-sm" data-view="timeGridDay">Day</button>
+            </div>
+        </div>
+        <div class="filter-group">
+            <label class="filter-label">Status:</label>
+            <select class="form-control form-control-sm" id="status-filter">
+                <option value="">All Bookings</option>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- Status Legend -->
+<div class="status-legend-container">
+    <div class="calendar-legend">
+        <h4>Status Legend</h4>
+        <div class="legend-items">
+            <div class="legend-item">
+                <div class="legend-color pending"></div>
+                <span>Pending</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color confirmed"></div>
+                <span>Confirmed</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color completed"></div>
+                <span>Completed</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color cancelled"></div>
+                <span>Cancelled</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Calendar Container -->
+<div class="calendar-container">
+    <div id="calendar"></div>
+</div>
+
+<!-- Booking Modal -->
+<div id="booking-modal" class="modal">
+    <div class="modal-content booking-modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title" id="booking-modal-title">New Booking</h3>
+            <button class="close-modal" id="close-booking-modal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div id="booking-modal-alert" class="alert alert-error" style="display: none;">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="booking-modal-error-message"></span>
+            </div>
+            
+            <form id="booking-form">
+                <input type="hidden" id="booking-id">
+                
+                <!-- Client and Employee Selection -->
+                <div class="form-section">
+                    <h4 class="form-section-title">
+                        <i class="fas fa-users text-primary"></i>
+                        Assignment Details
+                    </h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="client-id" class="form-label">
+                                <i class="fas fa-user text-gray-400"></i>
+                                Client
+                            </label>
+                            <select class="form-control" id="client-id" required>
+                                <option value="">Select a client</option>
+                            </select>
+                            <div class="form-error" id="client-error" style="display: none;">Please select a client</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="employee-id" class="form-label">
+                                <i class="fas fa-user-tie text-gray-400"></i>
+                                Employee
+                            </label>
+                            <select class="form-control" id="employee-id" required>
+                                <option value="">Select an employee</option>
+                            </select>
+                            <div class="form-error" id="employee-error" style="display: none;">Please select an employee</div>
+                        </div>
+                    </div>
+                    
+
+                </div>
+
+                <!-- Scheduling Details -->
+                <div class="form-section">
+                    <h4 class="form-section-title">
+                        <i class="fas fa-calendar-alt text-primary"></i>
+                        Scheduling Details
+                    </h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="booking-date" class="form-label">
+                                <i class="fas fa-calendar text-gray-400"></i>
+                                Date
+                            </label>
+                            <input type="date" class="form-control" id="booking-date" required>
+                            <div class="form-error" id="date-error" style="display: none;">Please select a date</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-time" class="form-label">
+                                <i class="fas fa-clock text-gray-400"></i>
+                                Time
+                            </label>
+                            <div class="time-picker-container">
+                                <div class="time-picker">
+                                    <select id="hours" class="form-control time-select" required>
+                                        <option value="">HH</option>
+                                    </select>
+                                    <span class="time-separator">:</span>
+                                    <select id="minutes" class="form-control time-select" required>
+                                        <option value="">MM</option>
+                                    </select>
+                                </div>
+                                <input type="hidden" id="booking-time" name="time" required>
+                                <div class="form-error" id="time-error" style="display: none;">Please select a time</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="booking-duration" class="form-label">
+                                <i class="fas fa-hourglass-half text-gray-400"></i>
+                                Duration (hours)
+                            </label>
+                            <div class="duration-input-group">
+                                <input type="number" class="form-control" id="booking-duration" min="1" max="8" value="3" required>
+                                <div class="duration-slider">
+                                    <input type="range" id="duration-slider" min="1" max="8" value="3" class="slider">
+                                    <div class="slider-labels">
+                                        <span>1h</span>
+                                        <span>4h</span>
+                                        <span>8h</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-error" id="duration-error" style="display: none;">Duration must be between 1 and 8 hours</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-status" class="form-label">
+                                <i class="fas fa-flag text-gray-400"></i>
+                                Status
+                            </label>
+                            <select class="form-control" id="booking-status" required>
+                                <option value="pending">Pending</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="cancelled">Cancelled</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div class="form-section">
+                    <h4 class="form-section-title">
+                        <i class="fas fa-sticky-note text-primary"></i>
+                        Additional Information
+                    </h4>
+                    <div class="form-group">
+                        <label for="booking-notes" class="form-label">
+                            <i class="fas fa-comment text-gray-400"></i>
+                            Notes
+                        </label>
+                        <textarea class="form-control" id="booking-notes" rows="3" placeholder="Add any special instructions or notes for this booking..."></textarea>
+                        <p class="form-text">Optional: Add special instructions, access codes, or other relevant details.</p>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="cancel-booking">Cancel</button>
+            <button type="button" class="btn btn-danger" id="delete-booking" style="display: none;">
+                <i class="fas fa-trash"></i>
+                Delete
+            </button>
+            <button type="submit" form="booking-form" class="btn btn-primary" id="save-booking">
+                <i class="fas fa-save"></i>
+                Save Booking
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Booking Details Modal -->
+<div id="booking-details-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">Booking Details</h3>
+            <button class="close-modal" id="close-details-modal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="booking-details-content" id="booking-details-content">
+                <!-- Booking details will be populated here -->
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="close-details">Close</button>
+            <button type="button" class="btn btn-primary" id="edit-booking-details">
+                <i class="fas fa-edit"></i>
+                Edit Booking
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+<script src="/static/js/bookings.js"></script>
+{% endblock %} 

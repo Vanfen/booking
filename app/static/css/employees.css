@@ -1,0 +1,498 @@
+/* Modern Employees page styling */
+
+/* Employee Info Styling */
+.employee-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.employee-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--gray-200);
+    flex-shrink: 0;
+}
+
+.employee-avatar .avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.employee-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.employee-name {
+    font-weight: 600;
+    color: var(--gray-900);
+    font-size: 0.875rem;
+}
+
+.employee-username {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+}
+
+/* Contact Info */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.contact-email {
+    font-size: 0.875rem;
+    color: var(--gray-900);
+}
+
+.contact-phone {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+}
+
+/* Rate Display */
+.rate-display {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 600;
+    color: var(--success-600);
+}
+
+.rate-display i {
+    color: var(--success-500);
+}
+
+.rate-not-set {
+    color: var(--gray-400);
+    font-style: italic;
+}
+
+/* Bio Display */
+.bio-text {
+    font-size: 0.875rem;
+    color: var(--gray-700);
+    line-height: 1.4;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bio-text.empty {
+    color: var(--gray-400);
+    font-style: italic;
+}
+
+/* Status Badge */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-md);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.status-badge.active {
+    background: var(--success-50);
+    color: var(--success-600);
+    border: 1px solid var(--success-200);
+}
+
+.status-badge.inactive {
+    background: var(--gray-50);
+    color: var(--gray-600);
+    border: 1px solid var(--gray-200);
+}
+
+.status-badge i {
+    font-size: 0.5rem;
+}
+
+/* Table Footer */
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-4) var(--space-6);
+    border-top: 1px solid var(--gray-200);
+    background: var(--gray-50);
+}
+
+.table-info {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.page-numbers {
+    display: flex;
+    gap: var(--space-1);
+}
+
+.page-number {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    background: white;
+    color: var(--gray-600);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.page-number:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-400);
+}
+
+.page-number.active {
+    background: var(--primary-500);
+    border-color: var(--primary-500);
+    color: white;
+}
+
+/* Form Enhancements */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    margin-bottom: var(--space-6);
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+/* File Input Styling */
+input[type="file"].form-control {
+    padding: var(--space-3);
+    height: auto;
+    border: 2px dashed var(--gray-300);
+    background: var(--gray-50);
+    transition: all 0.2s ease;
+}
+
+input[type="file"].form-control:hover {
+    border-color: var(--primary-300);
+    background: var(--primary-50);
+}
+
+input[type="file"].form-control:focus {
+    border-color: var(--primary-500);
+    background: var(--primary-50);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+}
+
+/* Loading States */
+.table-loading .employee-avatar {
+    background: var(--gray-200);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.table-loading .employee-name,
+.table-loading .contact-email,
+.table-loading .bio-text {
+    background: var(--gray-200);
+    border-radius: var(--radius-sm);
+    height: 1rem;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Hover Effects */
+.employee-avatar:hover {
+    border-color: var(--primary-300);
+    transform: scale(1.05);
+    transition: all 0.2s ease;
+}
+
+.bio-text:hover {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: initial;
+    max-width: none;
+    background: var(--gray-50);
+    padding: var(--space-2);
+    border-radius: var(--radius-sm);
+    position: relative;
+    z-index: 10;
+    box-shadow: var(--shadow-md);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+    
+    .employee-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+    }
+    
+    .employee-avatar {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .bio-text {
+        max-width: 150px;
+    }
+    
+    .contact-info {
+        gap: var(--space-1);
+    }
+    
+    .contact-email {
+        font-size: 0.8rem;
+    }
+    
+    .contact-phone {
+        font-size: 0.75rem;
+    }
+    
+    .employee-name {
+        font-size: 0.9rem;
+        margin-bottom: var(--space-1);
+    }
+    
+    .employee-username {
+        font-size: 0.8rem;
+    }
+    
+    .rate-display {
+        font-size: 0.8rem;
+    }
+    
+    .status-badge {
+        font-size: 0.7rem;
+        padding: 2px var(--space-2);
+    }
+    
+    /* Action buttons */
+    .action-buttons {
+        justify-content: center;
+        gap: var(--space-2);
+    }
+    
+    .action-buttons .btn {
+        min-width: 32px;
+        height: 32px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Modal adjustments */
+    .modal-content {
+        width: 95%;
+        margin: var(--space-4);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+    }
+    
+    /* Table responsiveness */
+    .table-actions {
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+    
+    .search-box input {
+        width: 100%;
+    }
+    
+    .table-footer {
+        flex-direction: column;
+        gap: var(--space-4);
+        text-align: center;
+    }
+    
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+    }
+    
+    .page-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+    
+    .page-actions .btn {
+        flex: 1;
+        min-width: 120px;
+        justify-content: center;
+    }
+    
+    .bio-text {
+        display: none;
+    }
+    
+    .rate-display {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-1);
+    }
+    
+    .status-badge {
+        padding: 2px var(--space-2);
+        font-size: 0.625rem;
+    }
+    
+    /* Simplify table */
+    table {
+        font-size: 0.8rem;
+    }
+    
+    th, td {
+        padding: var(--space-2);
+    }
+    
+    /* Stack modal footer buttons */
+    .modal-footer {
+        flex-direction: column-reverse;
+        gap: var(--space-3);
+    }
+    
+    .modal-footer .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-actions {
+        flex-direction: column;
+    }
+    
+    .page-actions .btn {
+        width: 100%;
+        flex: none;
+    }
+    
+    .table-container {
+        margin: 0 calc(-1 * var(--space-3));
+    }
+    
+    .table-header {
+        padding: var(--space-3);
+    }
+    
+    .table-footer {
+        padding: var(--space-3);
+    }
+    
+    /* Ultra-minimal table */
+    table {
+        font-size: 0.75rem;
+    }
+    
+    .employee-info {
+        min-width: 140px;
+    }
+    
+    .employee-avatar {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .employee-name {
+        font-size: 0.8rem;
+    }
+    
+    .employee-username {
+        font-size: 0.7rem;
+    }
+    
+    .contact-email {
+        font-size: 0.75rem;
+    }
+    
+    .contact-phone {
+        font-size: 0.7rem;
+    }
+    
+    .rate-display {
+        font-size: 0.75rem;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        gap: var(--space-1);
+    }
+    
+    .action-buttons .btn {
+        width: 100%;
+        min-width: auto;
+        height: 28px;
+        font-size: 0.7rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    .employee-avatar {
+        border: 1px solid var(--gray-400) !important;
+    }
+    
+    .status-badge {
+        border: 1px solid var(--gray-400) !important;
+    }
+}
+
+/* Animation for smooth transitions */
+.table-wrapper,
+.employee-info {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+} 

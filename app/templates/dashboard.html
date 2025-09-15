@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AutopalBookingDemo{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/dashboard.css">
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="page-title">
+        <div>
+            <h1>Dashboard</h1>
+            <p class="text-gray-600 mb-0">Welcome back! Here's what's happening with your business today.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-content">
+            <div class="stat-icon primary">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+                <h3>Total Clients</h3>
+                <h2 id="clients-count">--</h2>
+                <div class="stat-trend">
+                    <span class="trend-indicator positive">
+                        <i class="fas fa-arrow-up"></i>
+                        +12%
+                    </span>
+                    <span class="trend-text">vs last month</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-content">
+            <div class="stat-icon success">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="stat-info">
+                <h3>Active Employees</h3>
+                <h2 id="employees-count">--</h2>
+                <div class="stat-trend">
+                    <span class="trend-indicator positive">
+                        <i class="fas fa-arrow-up"></i>
+                        +2
+                    </span>
+                    <span class="trend-text">new this month</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-content">
+            <div class="stat-icon info">
+                <i class="fas fa-calendar-day"></i>
+            </div>
+            <div class="stat-info">
+                <h3>Today's Bookings</h3>
+                <h2 id="today-bookings">--</h2>
+                <div class="stat-trend">
+                    <span class="trend-indicator neutral">
+                        <i class="fas fa-minus"></i>
+                        0%
+                    </span>
+                    <span class="trend-text">vs yesterday</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-content">
+            <div class="stat-icon warning">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="stat-info">
+                <h3>Revenue (Month)</h3>
+                <h2 id="monthly-revenue">$--,---</h2>
+                <div class="stat-trend">
+                    <span class="trend-indicator positive">
+                        <i class="fas fa-arrow-up"></i>
+                        +18%
+                    </span>
+                    <span class="trend-text">vs last month</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Content Grid -->
+<div class="dashboard-grid">
+    <!-- Latest Bookings -->
+    <div class="dashboard-section">
+        <div class="card">
+            <div class="card-header">
+                <div class="flex justify-between items-center">
+                    <h3 class="card-title">Recent Bookings</h3>
+                    <a href="/bookings" class="btn btn-ghost btn-sm">
+                        View All
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="bookings-list" id="latest-bookings">
+                    <!-- Booking items will be inserted here by JavaScript -->
+                    <div class="booking-skeleton">
+                        <div class="skeleton-loader"></div>
+                        <div class="skeleton-loader"></div>
+                        <div class="skeleton-loader"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %} 

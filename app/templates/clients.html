@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}Clients - AutopalBookingDemo{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/clients.css">
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="page-title">
+        <div>
+            <h1>Client Management</h1>
+            <p class="text-gray-600 mb-0">Manage your clients, create invites, and track customer information.</p>
+        </div>
+        <div class="page-actions">
+            <button class="btn btn-primary" onclick="openAddClientModal()">
+                <i class="fas fa-plus"></i>
+                Add Client
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Clients Table -->
+<div class="table-container">
+    <div class="table-header">
+        <div class="table-title">
+            <h3>All Clients</h3>
+            <p class="text-gray-500 text-sm mb-0">Manage your client database</p>
+        </div>
+        <div class="table-actions">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search clients..." id="client-search">
+            </div>
+
+        </div>
+    </div>
+    
+    <div class="table-wrapper">
+        <table id="clients-table">
+            <thead>
+                <tr>
+                    <th>
+                        <div class="th-content">
+                            <span>Client</span>
+                            <i class="fas fa-sort sort-icon"></i>
+                        </div>
+                    </th>
+                    <th>
+                        <div class="th-content">
+                            <span>Contact Info</span>
+                            <i class="fas fa-sort sort-icon"></i>
+                        </div>
+                    </th>
+                    <th class="mobile-hidden">
+                        <div class="th-content">
+                            <span>Address</span>
+                            <i class="fas fa-sort sort-icon"></i>
+                        </div>
+                    </th>
+                    <th class="actions-column">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Table rows will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Table Footer -->
+    <div class="table-footer">
+        <div class="table-info">
+            <span id="table-count">Loading clients...</span>
+        </div>
+        <div class="pagination">
+            <button class="btn btn-ghost btn-sm" id="prev-page" disabled>
+                <i class="fas fa-chevron-left"></i>
+                Previous
+            </button>
+            <div class="page-numbers" id="page-numbers">
+                <!-- Page numbers will be inserted here -->
+            </div>
+            <button class="btn btn-ghost btn-sm" id="next-page">
+                Next
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Client Modal -->
+<div id="client-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modal-title">Add New Client</h3>
+            <button class="close-modal" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="client-form" onsubmit="handleClientSubmit(event)">
+                <input type="hidden" id="client-id">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="full_name" class="form-label">
+                            <i class="fas fa-user text-gray-400"></i>
+                            Full Name
+                        </label>
+                        <input type="text" id="full_name" class="form-control" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="username" class="form-label">
+                            <i class="fas fa-at text-gray-400"></i>
+                            Username
+                        </label>
+                        <input type="text" id="username" class="form-control" placeholder="Enter username" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            <i class="fas fa-envelope text-gray-400"></i>
+                            Email Address
+                        </label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="form-label">
+                            <i class="fas fa-phone text-gray-400"></i>
+                            Phone Number
+                        </label>
+                        <input type="tel" id="phone" class="form-control" placeholder="Enter phone number">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">
+                        <i class="fas fa-lock text-gray-400"></i>
+                        Password
+                    </label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter password">
+                    <p class="form-text">Leave empty to keep current password when editing</p>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="address" class="form-label">
+                            <i class="fas fa-map-marker-alt text-gray-400"></i>
+                            Address
+                        </label>
+                        <textarea id="address" class="form-control" rows="2" placeholder="Enter full address"></textarea>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" form="client-form" class="btn btn-primary">
+                <i class="fas fa-save"></i>
+                Save Client
+            </button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/clients.js"></script>
+{% endblock %} 
